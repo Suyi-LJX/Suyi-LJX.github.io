@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="刘景轩的课程设计代表作：基于 uA741 的电流信号采集与滤波放大电路。">
+  <title>项目作品 | 刘景轩</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="index.html" aria-label="刘景轩个人主页">
+        <span class="brand-mark">LJX</span>
+        <span class="brand-text">学习与作品</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="about.html">个人介绍</a>
+        <a class="nav-link active" href="projects.html">项目作品</a>
+        <a class="nav-link" href="contact.html">联系方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero project-hero">
+      <div class="shell">
+        <p class="page-label">Course project</p>
+        <h1 class="page-title">从 0.1 mA 电流，到 100 Hz、约 6 V 峰峰值的输出。</h1>
+        <p class="page-lead">代表作来自模拟电子技术课程设计。项目目标是把混有 1 MHz 高频干扰的微弱电流信号转换为电压，滤波并放大到指定幅值。</p>
+        <div class="tags">
+          <span class="tag">uA741</span>
+          <span class="tag">跨阻放大器</span>
+          <span class="tag">Sallen-Key 低通</span>
+          <span class="tag">Multisim 仿真</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-label="项目概要">
+      <div class="shell project-summary">
+        <article class="content-card">
+          <h2>任务与约束</h2>
+          <p>输入为峰峰值约 0.1 mA 的正弦电流，有用信号频率为 100 Hz，同时混入 1 mA 峰峰值、1 MHz 的高频干扰。设计需要完成电流到电压的转换，保留有用频率，把 1 MHz 干扰大幅衰减，并让最终输出接近 6 V 峰峰值。</p>
+          <div class="metric-grid" style="margin-top: 24px;">
+            <div class="metric"><strong>100 Hz</strong><span>需要保留的有用信号</span></div>
+            <div class="metric"><strong>1 MHz</strong><span>需要抑制的高频干扰</span></div>
+            <div class="metric"><strong>6 Vpp</strong><span>目标输出峰峰值</span></div>
+          </div>
+        </article>
+        <article class="content-card">
+          <h2>我的工作</h2>
+          <ul>
+            <li>分析题目给定电流源和干扰源条件，确定两级电路总体方案；</li>
+            <li>计算跨阻反馈网络和二阶低通滤波参数，选择标准元件值；</li>
+            <li>在 Multisim 中搭建电路，检查网表、直流工作点和瞬态波形；</li>
+            <li>根据波形调整参数，整理实验数据、原理说明和设计报告。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="flow-title">
+      <div class="shell">
+        <div class="content-card">
+          <p class="section-kicker">Signal path</p>
+          <h2 id="flow-title">信号处理路径</h2>
+          <p>两级电路先完成电流到电压的转换，再对 100 Hz 信号进行有源低通滤波与同相放大。</p>
+          <div class="flow" aria-label="电路信号处理流程">
+            <div class="flow-node">0.1 mA 电流输入</div>
+            <div class="flow-node">uA741 反相 I/V 转换</div>
+            <div class="flow-node">Sallen-Key 二阶低通</div>
+            <div class="flow-node">100 Hz 正弦输出</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="design-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Design</p>
+            <h2 class="section-title" id="design-title">关键参数与选择依据</h2>
+          </div>
+          <p class="section-note">先满足理论指标，再考虑标准元件值、仿真精度和后续实物搭建的可行性。</p>
+        </div>
+        <article class="content-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>电路部分</th>
+                  <th>参数</th>
+                  <th>设计作用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>第一级跨阻放大器</td>
+                  <td>R = 15 kΩ，C = 10 nF</td>
+                  <td>把电流转换为电压，同时限制高频增益。</td>
+                </tr>
+                <tr>
+                  <td>二阶有源低通</td>
+                  <td>R = 2 kΩ，C = 100 nF</td>
+                  <td>形成约 796 Hz 的特征频率，进一步抑制 1 MHz 干扰。</td>
+                </tr>
+                <tr>
+                  <td>同相放大网络</td>
+                  <td>两个电阻均为 10 kΩ</td>
+                  <td>通带增益约为 2，使输出达到约 6 V 峰峰值。</td>
+                </tr>
+                <tr>
+                  <td>运算放大器</td>
+                  <td>uA741，±12 V 供电</td>
+                  <td>为约 ±3 V 的输出峰值保留足够动态范围。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Evidence</p>
+            <h2 class="section-title" id="evidence-title">仿真与结果</h2>
+          </div>
+          <p class="section-note">以下图片来自课程设计过程中的 Multisim 仿真记录，分别展示完整电路、第一级输出和最终输出。</p>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure-card wide">
+            <img src="assets/project-circuit.png" alt="uA741 构成的电流信号采集、滤波和放大电路图">
+            <figcaption>图 1　两级电路原理图：第一级 I/V 转换，第二级 Sallen-Key 低通。</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/waveform-stage1.png" alt="第一级跨阻放大器的 V(4) 瞬态输出波形">
+            <figcaption>图 2　第一级输出：100 Hz 正弦波，峰值约 1.49 V。</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/waveform-output.png" alt="最终滤波器输出的 V(7) 瞬态输出波形">
+            <figcaption>图 3　最终输出：峰值约 ±3 V，峰峰值约 6 V。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="result-title">
+      <div class="shell split">
+        <div class="content-card">
+          <p class="section-kicker">Result</p>
+          <h2 class="section-title" id="result-title">设计结果</h2>
+          <p>仿真波形表明，电路保留了 100 Hz 有用信号，最终输出频率正确、波形平滑，峰峰值接近 6 V；1 MHz 干扰在跨阻级被预衰减后，又被二阶低通进一步滤除。</p>
+          <p>第一级输出峰值约为 1.49 V，第二级增益约为 2，最终输出峰值达到约 3 V。理论计算与仿真结果相互印证。</p>
+        </div>
+        <div class="content-card">
+          <p class="section-kicker">Debugging</p>
+          <h2>一次真实排错</h2>
+          <p>调试时 U2 输出接近负电源轨，判断电路已经饱和。我逐项检查工作点与网表，发现同相输入端缺少网络连接；补上线后，直流输出恢复到毫伏级，瞬态波形也恢复为正常的 100 Hz 正弦波。</p>
+          <p>这次经历让我形成了固定顺序：先检查供电和直流工作点，再看网表，最后分析瞬态波形。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">刘景轩 · 学习与作品</div>
+          <p class="footer-copy">这个作品记录了我把公式推导、电路仿真和问题排查连成一个完整过程的学习经历。</p>
+        </div>
+        <div>
+          <div class="footer-title">页面导航</div>
+          <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="about.html">个人介绍</a>
+            <a href="projects.html">项目作品</a>
+            <a href="contact.html">联系方式</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">公开联系</div>
+          <div class="footer-links">
+            <a href="mailto:3468675238@qq.com">3468675238@qq.com</a>
+            <a href="https://github.com/Suyi-LJX" target="_blank" rel="noopener">GitHub · Suyi-LJX</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 刘景轩</span>
+        <span>公开页面不展示学号、手机号等私人信息</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
