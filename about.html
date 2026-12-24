@@ -17,7 +17,7 @@
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a class="nav-link" href="index.html">首页</a>
-        <a class="nav-link active" href="about.html">个人介绍</a>
+        <a class="nav-link active" href="about.html" aria-current="page">个人介绍</a>
         <a class="nav-link" href="projects.html">项目作品</a>
         <a class="nav-link" href="contact.html">联系方式</a>
       </nav>
@@ -33,7 +33,16 @@
       </div>
     </section>
 
-    <section class="section section-tight" aria-label="学习经历时间线">
+    <div class="shell page-index-wrap">
+      <nav class="page-index" aria-label="个人介绍内容索引">
+        <span class="page-index-label">本页索引</span>
+        <a href="#learning">学习与实践</a>
+        <a href="#music-title">音乐兴趣</a>
+        <a href="#life-title">生活状态</a>
+      </nav>
+    </div>
+
+    <section class="section section-tight" id="learning" aria-label="学习经历时间线">
       <div class="shell timeline">
         <article class="timeline-item">
           <div class="timeline-time">大学起点</div>

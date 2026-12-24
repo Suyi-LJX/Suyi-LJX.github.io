@@ -18,7 +18,7 @@
       <nav class="site-nav" aria-label="主导航">
         <a class="nav-link" href="index.html">首页</a>
         <a class="nav-link" href="about.html">个人介绍</a>
-        <a class="nav-link active" href="projects.html">项目作品</a>
+        <a class="nav-link active" href="projects.html" aria-current="page">项目作品</a>
         <a class="nav-link" href="contact.html">联系方式</a>
       </nav>
     </div>
@@ -39,7 +39,18 @@
       </div>
     </section>
 
-    <section class="section section-tight" aria-label="项目概要">
+    <div class="shell page-index-wrap">
+      <nav class="page-index" aria-label="项目作品内容索引">
+        <span class="page-index-label">本页索引</span>
+        <a href="#overview">项目概要</a>
+        <a href="#flow-title">信号路径</a>
+        <a href="#design-title">关键参数</a>
+        <a href="#evidence-title">仿真结果</a>
+        <a href="#result-title">结论与排错</a>
+      </nav>
+    </div>
+
+    <section class="section section-tight" id="overview" aria-label="项目概要">
       <div class="shell project-summary">
         <article class="content-card">
           <h2>任务与约束</h2>

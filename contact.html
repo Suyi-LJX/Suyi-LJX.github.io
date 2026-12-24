@@ -19,7 +19,7 @@
         <a class="nav-link" href="index.html">首页</a>
         <a class="nav-link" href="about.html">个人介绍</a>
         <a class="nav-link" href="projects.html">项目作品</a>
-        <a class="nav-link active" href="contact.html">联系方式</a>
+        <a class="nav-link active" href="contact.html" aria-current="page">联系方式</a>
       </nav>
     </div>
   </header>
@@ -30,14 +30,20 @@
         <p class="page-label">Contact</p>
         <h1 class="page-title">欢迎交流学习、项目，也欢迎聊聊音乐。</h1>
         <p class="page-lead">这个页面只提供适合公开使用的联系方式。如果你想讨论模拟电路、单片机学习或校园音乐，可以通过下面的渠道联系我。</p>
+        <nav class="page-index" style="margin-top: 22px;" aria-label="联系方式内容索引">
+          <span class="page-index-label">本页索引</span>
+          <a href="#email-card">电子邮箱</a>
+          <a href="#github-card">GitHub</a>
+          <a href="#contact-note-title">公开信息说明</a>
+        </nav>
         <div class="contact-grid">
-          <article class="contact-card">
+          <article class="contact-card" id="email-card">
             <span class="contact-mark">@</span>
             <h2>电子邮箱</h2>
             <p>邮件适合交流课程项目、学习问题或合作想法。</p>
             <a href="mailto:3468675238@qq.com">3468675238@qq.com</a>
           </article>
-          <article class="contact-card">
+          <article class="contact-card" id="github-card">
             <span class="contact-mark">GH</span>
             <h2>GitHub</h2>
             <p>查看公开仓库、代码记录与后续更新。</p>

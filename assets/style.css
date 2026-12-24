@@ -22,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -500,6 +501,43 @@ main {
   margin: 21px 0 0;
   color: var(--muted);
   font-size: 17px;
+}
+
+.page-index-wrap {
+  padding: 0 0 8px;
+}
+
+.page-index {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.page-index-label {
+  padding: 6px 10px;
+  color: var(--blue-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.page-index a {
+  padding: 6px 11px;
+  color: var(--muted);
+  border-radius: 999px;
+  font-size: 13px;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.page-index a:hover,
+.page-index a:focus-visible {
+  color: var(--blue-dark);
+  background: var(--blue-pale);
 }
 
 .timeline {
