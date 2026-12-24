@@ -29,13 +29,13 @@
     <section class="page-hero project-hero">
       <div class="shell">
         <p class="page-label">Course project</p>
-        <h1 class="page-title">从 0.1 mA 电流，到 100 Hz、约 6 V 峰峰值的输出。</h1>
-        <p class="page-lead">代表作来自模拟电子技术课程设计。项目目标是把混有 1 MHz 高频干扰的微弱电流信号转换为电压，滤波并放大到指定幅值。</p>
+        <h1 class="page-title">从一块模拟电路，走向一套光电系统。</h1>
+        <p class="page-lead">这里记录两项真实实践：一项是模拟电子技术课程设计，另一项是参与光电设计竞赛的团队作品。前者训练单级电路的推导、搭建与排错，后者让我看到音频、模拟电路、光传输和接收还原怎样构成完整链路。</p>
         <div class="tags">
           <span class="tag">uA741</span>
-          <span class="tag">跨阻放大器</span>
-          <span class="tag">Sallen-Key 低通</span>
           <span class="tag">Multisim 仿真</span>
+          <span class="tag">可见光通信</span>
+          <span class="tag">光电设计竞赛</span>
         </div>
       </div>
     </section>
@@ -43,11 +43,11 @@
     <div class="shell page-index-wrap">
       <nav class="page-index" aria-label="项目作品内容索引">
         <span class="page-index-label">本页索引</span>
-        <a href="#overview">项目概要</a>
+        <a href="#optics-contest">光电竞赛</a>
+        <a href="#overview">模电课程设计</a>
         <a href="#flow-title">信号路径</a>
         <a href="#design-title">关键参数</a>
         <a href="#evidence-title">仿真结果</a>
-        <a href="#result-title">结论与排错</a>
       </nav>
     </div>
 
@@ -74,11 +74,79 @@
       </div>
     </section>
 
+    <section class="section" id="optics-contest" aria-labelledby="optics-contest-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Competition project</p>
+            <h2 class="section-title" id="optics-contest-title">光电设计竞赛：把信号送到光里，再还原成声音</h2>
+          </div>
+          <p class="section-note">第十四届全国大学生光电设计竞赛（西南区赛）创意组，团队作品为“光通信演示仪——基于 LED 的可见光音频传输系统”。</p>
+        </div>
+        <div class="split">
+          <article class="content-card">
+            <p class="section-kicker">What I joined</p>
+            <h2>从单个电路到完整系统的视角</h2>
+            <p>我参与了该竞赛项目的团队工作。项目采用强度调制与直接检测（IM/DD）思路，用纯模拟电路展示“电信号 → 光信号 → 电信号”的完整过程，并通过遮住光路后声音中断的现象，让抽象原理变得可以观察。</p>
+            <p>在团队协作中，我进一步理解了电路模块之间的匹配、光路准直和逐级测试的重要性。它和模电课程设计的区别在于：不仅要让一个节点输出正确，还要让发射端、空间信道和接收端共同工作。</p>
+          </article>
+          <figure class="figure-card">
+            <img src="assets/optics-project.png" alt="光通信演示仪的黑色发射端与接收端产品外观">
+            <figcaption>图 1　竞赛作品中的信号发射端与接收端外观。</figcaption>
+          </figure>
+        </div>
+
+        <article class="content-card section-stack">
+          <p class="section-kicker">Signal chain</p>
+          <h2>项目传输链路</h2>
+          <div class="flow" aria-label="可见光音频传输链路">
+            <div class="flow-node">音频输入与偏置</div>
+            <div class="flow-node">LED 驱动与电光转换</div>
+            <div class="flow-node">自由空间光传输</div>
+            <div class="flow-node">PIN 接收与声音还原</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>部分</th>
+                  <th>汇报中的主要内容</th>
+                  <th>学习价值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>发射端</td>
+                  <td>音频输入与前置放大、交流信号和偏置叠加、S8050 驱动白光 LED。</td>
+                  <td>理解 LED 为什么需要合适的静态工作点，以及偏置与信号如何共同驱动光源。</td>
+                </tr>
+                <tr>
+                  <td>接收端</td>
+                  <td>BPW34 光电二极管、NE5532 跨阻转换、有源滤波和 LM386 音频放大。</td>
+                  <td>把微弱的电信号处理经验延伸到微弱光电流的检测与还原。</td>
+                </tr>
+                <tr>
+                  <td>光路与交互</td>
+                  <td>使用菲涅尔透镜进行准直，并保留可遮挡的光路区域。</td>
+                  <td>直观看到光路条件变化会怎样影响接收结果，理解“遮光断音”的即时反馈。</td>
+                </tr>
+                <tr>
+                  <td>测试设计</td>
+                  <td>设置 TP1–TP6，覆盖输入、偏置、LED 驱动、I/V 输出、滤波和功放输出。</td>
+                  <td>认识到一个系统要便于逐级测量，才能判断问题究竟出现在发射、光路还是接收环节。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="flow-title">
       <div class="shell">
         <div class="content-card">
           <p class="section-kicker">Signal path</p>
-          <h2 id="flow-title">信号处理路径</h2>
+          <h2 id="flow-title">模电课程设计：信号处理路径</h2>
           <p>两级电路先完成电流到电压的转换，再对 100 Hz 信号进行有源低通滤波与同相放大。</p>
           <div class="flow" aria-label="电路信号处理流程">
             <div class="flow-node">0.1 mA 电流输入</div>
@@ -149,15 +217,15 @@
         <div class="figure-grid">
           <figure class="figure-card wide">
             <img src="assets/project-circuit.png" alt="uA741 构成的电流信号采集、滤波和放大电路图">
-            <figcaption>图 1　两级电路原理图：第一级 I/V 转换，第二级 Sallen-Key 低通。</figcaption>
+            <figcaption>图 2　两级电路原理图：第一级 I/V 转换，第二级 Sallen-Key 低通。</figcaption>
           </figure>
           <figure class="figure-card">
             <img src="assets/waveform-stage1.png" alt="第一级跨阻放大器的 V(4) 瞬态输出波形">
-            <figcaption>图 2　第一级输出：100 Hz 正弦波，峰值约 1.49 V。</figcaption>
+            <figcaption>图 3　第一级输出：100 Hz 正弦波，峰值约 1.49 V。</figcaption>
           </figure>
           <figure class="figure-card">
             <img src="assets/waveform-output.png" alt="最终滤波器输出的 V(7) 瞬态输出波形">
-            <figcaption>图 3　最终输出：峰值约 ±3 V，峰峰值约 6 V。</figcaption>
+            <figcaption>图 4　最终输出：峰值约 ±3 V，峰峰值约 6 V。</figcaption>
           </figure>
         </div>
       </div>
